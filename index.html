@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0d0a07">
+<title>Para vos</title>
+<meta name="description" content="Hay algo esperándote.">
+<link rel="icon" href="medalla.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- lo que se ve cuando se manda el enlace por WhatsApp, Telegram, Instagram, etc. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Para vos">
+<meta property="og:description" content="Hay algo esperándote.">
+<meta property="og:url" content="https://alexmarioni.github.io/algo-para-vos/">
+<meta property="og:image" content="https://alexmarioni.github.io/algo-para-vos/og.png?v=1">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una chapita dorada con una huella, colgando de una correa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Para vos">
+<meta name="twitter:description" content="Hay algo esperándote.">
+<meta name="twitter:image" content="https://alexmarioni.github.io/algo-para-vos/og.png?v=1">
+<style>
+  @font-face { font-family: "Pixelify Sans"; src: url("PixelifySans.ttf") format("truetype"); font-display: swap; }
+
+  :root {
+    --fondo: #0d0a07;
+    --texto: #f2f1ee;
+    --suave: #b8b2a4;
+    --oro: #efcb6b;
+    --correa: #232838;
+    /* escala de espacio: 4 · 8 · 16 · 24 · 32 · 48 · 64 */
+    --s1: 0.25rem; --s2: 0.5rem; --s3: 1rem; --s4: 1.5rem; --s5: 2rem; --s6: 3rem; --s7: 4rem;
+    --d: min(62vw, 33vh, 20rem);        /* diámetro de la chapita */
+    --tira: min(26vh, 20rem);           /* largo de la correa */
+  }
+
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; overflow-x: clip; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .solo-lectores { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* ---- el fondo es plano; el grano le da tacto y las motas, aire ---- */
+  .grano { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.92  0 0 0 0 0.75  0 0 0 0.9 -0.36'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>") repeat; background-size: 220px; opacity: 0.42; mix-blend-mode: soft-light; }
+  .motas { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .motas i { position: absolute; border-radius: 50%; background: #ffe2a0; opacity: 0; animation: flotar var(--t, 14s) ease-in-out var(--d0, 0s) infinite; }
+
+  main {
+    position: relative; z-index: 2;
+    min-height: 100vh; min-height: 100dvh;
+    width: min(40rem, 100%);
+    margin: 0 auto;
+    padding: 0 var(--s4) var(--s4);
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center;
+  }
+
+  /* ---- la correa y la chapita (cuelgan desde arriba) ---- */
+  .cuelga {
+    position: relative; flex: none;
+    width: var(--d); margin-top: calc(var(--s5) * -1);
+    transform-origin: 50% 0;
+    opacity: 0;
+    animation: caer 1.6s cubic-bezier(0.25, 1.4, 0.45, 1) 0.5s forwards, pendular 8s ease-in-out 2.4s infinite;
+  }
+  .cuelga.quieto { animation: none; opacity: 1; transform: none; }
+  .correa {
+    position: relative; margin: 0 auto;
+    width: clamp(2.75rem, 9vw, 3.5rem); height: calc(var(--tira) + var(--s5));
+    background: var(--correa);
+  }
+  .correa::before, .correa::after { content: ""; position: absolute; top: 0; bottom: 0; width: 0; border-left: 0.15rem dashed #6b7399; }
+  .correa::before { left: 0.5rem; } .correa::after { right: 0.5rem; }
+  .argolla { position: relative; z-index: 3; margin: -1.1rem auto 0; width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 0.4rem solid #d2bd72; }
+  .inclina { position: relative; margin-top: -0.9rem; width: var(--d); height: var(--d); perspective: 1400px; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.18s ease-out; }
+  .chapa { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(0.3, 1.2, 0.4, 1); }
+  .chapa.vuelta { transform: rotateY(180deg); }
+  .chapa.giro { transform: rotateY(540deg); transition-duration: 1.2s; }
+  .chapa.mala { animation: negar 0.5s; }
+
+  /* La chapita es el único dibujo de la página: su volumen (degradados y sombra) es el objeto, no adorno. */
+  .cara-a, .cara-b {
+    position: absolute; inset: 0; border-radius: 50%;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.65), inset 0 0.14rem 0.2rem rgba(255, 255, 255, 0.5), inset 0 -0.3rem 0.5rem rgba(90, 60, 10, 0.45);
+    overflow: hidden;
+  }
+  .cara-a { background: radial-gradient(circle at 34% 26%, #fff3c4 0%, #efcb6b 38%, #c99e48 74%, #a67c32 100%); }
+  .cara-a::before { content: ""; position: absolute; inset: 7%; border-radius: 50%; border: 0.2rem solid rgba(110, 84, 38, 0.42); box-shadow: 0 0.06rem 0 rgba(255, 244, 196, 0.6); }
+  .cara-a::after { content: ""; position: absolute; inset: -20% -60%; background: linear-gradient(112deg, transparent 42%, rgba(255, 255, 255, 0.55) 50%, transparent 58%); transform: translateX(-60%); animation: brillo 7s ease-in-out 4s infinite; }
+  .cara-b { transform: rotateY(180deg); background: radial-gradient(circle at 66% 26%, #e2bd63 0%, #b78d3a 46%, #8d6726 100%); display: grid; place-items: center; }
+  .cara-b::before { content: ""; position: absolute; inset: 7%; border-radius: 50%; border: 0.2rem solid rgba(70, 48, 12, 0.4); box-shadow: 0 0.06rem 0 rgba(255, 230, 160, 0.4); }
+  .destello { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at var(--hx, 30%) var(--hy, 24%), rgba(255, 255, 255, 0.34), transparent 42%); mix-blend-mode: soft-light; }
+  .abrir { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 50%; background: none; cursor: pointer; display: grid; place-items: center; padding: 0; z-index: 2; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .abrir:focus-visible { outline: 0.2rem solid #fff; outline-offset: 0.3rem; }
+  .huella { width: 46%; color: rgba(110, 84, 38, 0.62); filter: drop-shadow(0 0.07rem 0 rgba(255, 244, 196, 0.7)); transition: transform 0.3s; }
+  .abrir:hover .huella { transform: scale(1.06) rotate(-4deg); }
+
+  /* ---- el reverso: etiqueta, campo y botón (planos) ---- */
+  form { position: relative; z-index: 1; width: 78%; display: grid; justify-items: stretch; gap: var(--s2); text-align: center; }
+  .etiqueta { font-size: 0.875rem; font-weight: 600; color: #2b1b03; }
+  .clave {
+    width: 100%; padding: 0.7rem 0.9rem; min-height: 2.75rem; border-radius: 999px;
+    border: 0; background: #3d2a09; color: #fbeec2;
+    font: 1rem/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center;
+  }
+  .clave::placeholder { color: #d9c690; }
+  .clave:focus-visible { outline: 0.18rem solid #fff4c4; outline-offset: 0.15rem; }
+  .clave[aria-invalid="true"] { outline: 0.18rem solid #ff9d90; outline-offset: 0.1rem; }
+  .boton {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+    width: 100%; min-height: 2.75rem; padding: 0.7rem 0.9rem; border: 0; border-radius: 999px;
+    background: #231704; color: #f8e3a0;
+    font: 700 1rem/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; cursor: pointer;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.15s, transform 0.15s;
+  }
+  .boton:hover { background: #3a2808; }
+  .boton:active { transform: translateY(0.06rem); }
+  .boton:focus-visible { outline: 0.18rem solid #fff4c4; outline-offset: 0.15rem; }
+  .boton[disabled] { opacity: 0.75; cursor: progress; }
+  .boton svg { width: 1.1rem; height: 1.1rem; flex: none; }
+  .anillo { position: absolute; inset: 1.5%; width: 97%; height: 97%; transform: rotate(-90deg); pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+  .anillo.ver { opacity: 1; }
+  .anillo circle { fill: none; stroke: #fff4c4; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 0.2s; }
+
+  /* ---- título e instrucción ---- */
+  .texto { margin-top: var(--s5); width: 100%; }
+  h1 {
+    margin: 0;
+    font-family: "Pixelify Sans", system-ui, sans-serif; font-weight: 600;
+    font-size: clamp(1.875rem, 6.4vw, 2.75rem); line-height: 1.1; letter-spacing: 0;
+    text-wrap: balance;
+  }
+  .mensajes { position: relative; min-height: 3.25rem; margin-top: var(--s3); }
+  .estado, .pista { position: absolute; left: 0; right: 0; top: 0; margin: 0; font-size: 1.125rem; color: var(--suave); }
+  .estado.mal { color: #f0a79f; }
+  .estado.bien { color: var(--texto); }
+  .pista { transition: opacity 0.6s; }
+  .pista[hidden], .estado:empty { display: none; }
+
+  /* ---- pie ---- */
+  .pie { margin-top: auto; width: 100%; padding-top: var(--s5); color: var(--suave); }
+  .pie details { max-width: 32rem; margin: 0 auto; text-align: left; }
+  .pie summary { cursor: pointer; text-align: center; list-style: none; padding: 0.75rem var(--s3); min-height: 2.75rem; font-size: 1rem; }
+  .pie summary::-webkit-details-marker { display: none; }
+  .pie summary:hover { color: var(--texto); }
+  .pie summary:focus-visible { outline: 0.18rem solid var(--oro); outline-offset: 0.1rem; border-radius: 0.5rem; }
+  .pie details p { margin: var(--s2) 0 var(--s3); padding: var(--s3) var(--s4); border-radius: 0.75rem; background: #1a140e; font-size: 1rem; color: var(--texto); }
+  .pie details b { color: #fff; }
+  .firma { margin: var(--s2) 0 0; color: var(--suave); font-size: 0.875rem; }
+
+  .confeti { position: fixed; width: 0.55rem; height: 0.55rem; background: var(--c); pointer-events: none; z-index: 5; animation: vuela 1.5s cubic-bezier(0.15, 0.7, 0.4, 1) forwards; }
+  ::selection { background: #efcb6b; color: #2b1b03; }
+
+  @keyframes caer { 0% { opacity: 0; transform: translateY(-40vh); } 20% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+  @keyframes pendular { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+  @keyframes brillo { 0%, 70% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }
+  @keyframes negar { 20% { transform: rotateY(180deg) rotateZ(-7deg); } 45% { transform: rotateY(180deg) rotateZ(7deg); } 70% { transform: rotateY(180deg) rotateZ(-4deg); } 100% { transform: rotateY(180deg); } }
+  @keyframes flotar { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: var(--o, 0.5); } 85% { opacity: var(--o, 0.5); } 100% { opacity: 0; transform: translate(var(--vx, 2rem), var(--vy, -3rem)); } }
+  @keyframes vuela { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cuelga { animation: none; opacity: 1; transform: none; }
+    .motas i { animation: none; opacity: var(--o, 0.4); }
+    .cara-a::after { animation: none; }
+    .chapa, .inclina, .boton, .anillo circle, .huella { transition: none; }
+    .chapa.mala { animation: none; }
+    .confeti { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="grano" aria-hidden="true"></div>
+<div class="motas" id="motas" aria-hidden="true"></div>
+<main>
+  <div class="cuelga" id="pendulo">
+    <div class="correa" aria-hidden="true"></div>
+    <div class="argolla" aria-hidden="true"></div>
+    <div class="inclina" id="inclina">
+      <div class="chapa" id="chapa">
+        <div class="cara-a" id="caraA">
+          <button class="abrir" id="abrir" type="button" aria-label="Dar vuelta la chapita para escribir la contraseña" aria-controls="caraB" aria-expanded="false">
+            <svg class="huella" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <ellipse cx="32" cy="42" rx="14" ry="11"/><ellipse cx="14" cy="28" rx="6" ry="8" transform="rotate(-22 14 28)"/>
+              <ellipse cx="25" cy="17" rx="6" ry="8.5" transform="rotate(-8 25 17)"/><ellipse cx="39" cy="17" rx="6" ry="8.5" transform="rotate(8 39 17)"/>
+              <ellipse cx="50" cy="28" rx="6" ry="8" transform="rotate(22 50 28)"/>
+            </svg>
+          </button>
+          <div class="destello"></div>
+        </div>
+        <div class="cara-b" id="caraB" inert>
+          <form id="form" autocomplete="off" novalidate>
+            <label class="etiqueta" for="clave">Contraseña</label>
+            <input class="clave" id="clave" name="clave" type="text" placeholder="escribila acá" autocomplete="off"
+                   autocapitalize="off" autocorrect="off" spellcheck="false" required aria-describedby="estado">
+            <button class="boton" id="descargar" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>
+              <span id="rotulo">Descargar</span>
+            </button>
+          </form>
+          <svg class="anillo" id="anillo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" pathLength="100"/></svg>
+          <div class="destello"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="texto">
+    <h1>Hay algo esperándote</h1>
+    <div class="mensajes">
+      <p class="pista" id="pista">Dale vuelta a la chapita para descargarlo.</p>
+      <p class="estado" id="estado"></p>
+    </div>
+    <noscript><p style="margin:0;color:var(--suave)">Para descargarlo hace falta activar JavaScript en el navegador.</p></noscript>
+  </div>
+  <p class="solo-lectores" id="anuncio" role="status" aria-live="polite"></p>
+
+  <footer class="pie">
+    <details>
+      <summary>¿Windows o el navegador te muestran un aviso?</summary>
+      <p>Es normal: el programa es nuevo y todavía no tiene firma digital. Si el navegador dice que el archivo
+      <b>«no se suele descargar»</b>, elegí <b>«Conservar»</b>. Si Windows muestra <b>«Windows protegió tu PC»</b>, tocá
+      <b>«Más información»</b> y después <b>«Ejecutar de todas formas»</b>. Al terminar de instalar, tocá <b>«Abrir»</b>.
+      Sirve para Windows 10 y 11 y pesa 48 MB.</p>
+    </details>
+    <p class="firma">de parte de Alex</p>
+  </footer>
+</main>
+
+<script src="descifrar.js"></script>
+<script>
+(() => {
+  const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clave = document.getElementById("clave");
+  const chapa = document.getElementById("chapa"), pendulo = document.getElementById("pendulo"), inclina = document.getElementById("inclina");
+  const caraA = document.getElementById("caraA"), caraB = document.getElementById("caraB"), abrir = document.getElementById("abrir");
+  const pista = document.getElementById("pista"), estado = document.getElementById("estado"), anuncio = document.getElementById("anuncio");
+  const anillo = document.getElementById("anillo"), arco = anillo.querySelector("circle"), rotulo = document.getElementById("rotulo");
+  let dadaVuelta = false;
+
+  // ---- motas de polvo
+  const motas = document.getElementById("motas");
+  for (let i = 0; i < 30; i++) {
+    const m = document.createElement("i"), t = 1.5 + Math.random() * 2.5;
+    m.style.cssText = `left:${30 + Math.random() * 40}%;top:${6 + Math.random() * 88}%;width:${t}px;height:${t}px;` +
+      `--o:${0.25 + Math.random() * 0.5};--t:${12 + Math.random() * 14}s;--d0:${-Math.random() * 20}s;` +
+      `--vx:${(Math.random() - 0.5) * 5}rem;--vy:${-2 - Math.random() * 4}rem`;
+    motas.appendChild(m);
+  }
+
+  // ---- la chapita se inclina hacia el cursor y le brilla la luz
+  function inclinar(x, y) {
+    if (reducido) return;
+    const px = x / innerWidth, py = y / innerHeight;
+    inclina.style.setProperty("--rx", `${((0.5 - py) * 12).toFixed(2)}deg`);
+    inclina.style.setProperty("--ry", `${((px - 0.5) * 16).toFixed(2)}deg`);
+    for (const d of document.querySelectorAll(".destello")) {
+      d.style.setProperty("--hx", `${(30 + (px - 0.5) * 40).toFixed(1)}%`);
+      d.style.setProperty("--hy", `${(24 + (py - 0.5) * 30).toFixed(1)}%`);
+    }
+  }
+  addEventListener("pointermove", (e) => inclinar(e.clientX, e.clientY), { passive: true });
+
+  // ---- dar vuelta la chapita (y volver con Escape)
+  function darVuelta() {
+    if (dadaVuelta) return;
+    dadaVuelta = true;
+    pista.hidden = true;
+    pendulo.classList.add("quieto");
+    chapa.classList.add("vuelta");
+    caraA.inert = true; caraB.inert = false;
+    abrir.setAttribute("aria-expanded", "true");
+    setTimeout(() => clave.focus({ preventScroll: true }), reducido ? 0 : 700);
+  }
+  function volver() {
+    if (!dadaVuelta) return;
+    dadaVuelta = false;
+    chapa.classList.remove("vuelta", "giro");
+    caraA.inert = false; caraB.inert = true;
+    abrir.setAttribute("aria-expanded", "false");
+    decir(""); pista.hidden = false;
+    setTimeout(() => abrir.focus({ preventScroll: true }), reducido ? 0 : 500);
+  }
+  abrir.addEventListener("click", darVuelta);
+  addEventListener("keydown", (e) => { if (e.key === "Escape") volver(); });
+
+  // ---- confeti de píxeles (sale de la chapita)
+  function confeti() {
+    if (reducido) return;
+    const r = chapa.getBoundingClientRect();
+    const colores = ["#efcb6b", "#e8d53e", "#f4a3b8", "#8fd0f5", "#c9b8ff", "#ffffff"];
+    for (let i = 0; i < 46; i++) {
+      const c = document.createElement("i"), a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 230;
+      c.className = "confeti";
+      c.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;--c:${colores[i % colores.length]};` +
+        `--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 80}px;--r:${(Math.random() - 0.5) * 720}deg;animation-delay:${Math.random() * 0.12}s`;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 1800);
+    }
+  }
+
+  // ---- la descarga: se baja el archivo cifrado y se descifra acá, con la contraseña
+  const ARCHIVO = "x7k2m9q4.bin";
+  const NOMBRE = "setup-regalo-pili.exe";
+  const form = document.getElementById("form"), boton = document.getElementById("descargar");
+  let bajado = null;
+  // el estado visible se actualiza siempre; el lector de pantalla solo se entera de lo importante
+  function decir(texto, tipo = "", avisar = true) {
+    estado.textContent = texto; estado.className = "estado " + tipo;
+    if (avisar) anuncio.textContent = texto;
+  }
+  clave.addEventListener("input", () => { clave.removeAttribute("aria-invalid"); });
+
+  async function bajar() {
+    if (bajado) return bajado;
+    const r = await fetch(ARCHIVO, { cache: "no-store" });
+    if (!r.ok) throw new Error("http " + r.status);
+    const total = Number(r.headers.get("content-length")) || 50040325;
+    const lector = r.body.getReader(), partes = [];
+    let leido = 0, avisado = -1;
+    anillo.classList.add("ver");
+    for (;;) {
+      const { done, value } = await lector.read();
+      if (done) break;
+      partes.push(value); leido += value.length;
+      const pct = Math.min(100, Math.round((leido / total) * 100));
+      arco.style.strokeDashoffset = 100 - pct;
+      const paso = Math.floor(pct / 25);
+      decir(`Bajando… ${pct}%`, "", paso !== avisado); avisado = paso;
+    }
+    const todo = new Uint8Array(leido);
+    let pos = 0;
+    for (const p of partes) { todo.set(p, pos); pos += p.length; }
+    return (bajado = todo);
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!clave.value.trim()) { clave.setAttribute("aria-invalid", "true"); clave.focus(); decir("Escribí la contraseña.", "mal"); return; }
+    clave.removeAttribute("aria-invalid");
+    boton.disabled = true; rotulo.textContent = "Bajando…";
+    try {
+      const archivo = await bajar();
+      decir("Abriendo…", "", false);
+      anillo.classList.remove("ver");
+      const programa = await Descifrar.descifrar(archivo, clave.value);
+      if (!programa) {
+        clave.setAttribute("aria-invalid", "true"); clave.focus(); clave.select();
+        decir("Esa no es la contraseña. Probá de nuevo.", "mal");
+        chapa.classList.remove("mala"); void chapa.offsetWidth; chapa.classList.add("mala");
+        return;
+      }
+      const enlace = document.createElement("a");
+      enlace.href = URL.createObjectURL(new Blob([programa], { type: "application/octet-stream" }));
+      enlace.download = NOMBRE;
+      document.body.appendChild(enlace); enlace.click(); enlace.remove();
+      setTimeout(() => URL.revokeObjectURL(enlace.href), 120000);
+      decir("Listo. Cuando termine de bajar, abrí el archivo.", "bien");
+      chapa.classList.add("giro");
+      confeti();
+    } catch (err) {
+      anillo.classList.remove("ver");
+      decir("No pude bajarlo. Revisá tu conexión y probá de nuevo.", "mal");
+    } finally {
+      boton.disabled = false; rotulo.textContent = "Descargar";
+    }
+  });
+})();
+</script>
+</body>
+</html>
